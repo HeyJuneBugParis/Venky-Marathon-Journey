@@ -1,0 +1,491 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2759
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset136 PingFangTC-Regular;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11900\viewh16080\viewkind1
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs36 \cf0 <!DOCTYPE html>\
+<html lang="en" class="dark">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <title>My Marathon Journey: Past, Present & Future</title>\
+  <script src="https://cdn.tailwindcss.com"></script>\
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>\
+  <script src="https://unpkg.com/lucide@latest"></script>\
+  <style>\
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');\
+    body \{ font-family: 'Inter', sans-serif; background-color: #0b1120; color: #f1f5f9; \}\
+    .glass \{ background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.14); \}\
+    .pill-active \{ background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border-color: transparent; \}\
+  </style>\
+</head>\
+<body class="min-h-screen antialiased selection:bg-orange-500 selection:text-white">\
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">\
+    <!-- Hero Header -->\
+    <header class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">\
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>\
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>\
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">\
+        <div>\
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-orange-400 bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full mb-3">\
+            <i data-lucide="footprints" class="w-3.5 h-3.5"></i> 2002 \'96 2028 Running Log\
+          </span>\
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">\
+            My Marathon Journey\
+          </h1>\
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">\
+            Tracking 25+ years of road, mountain, and ultra endurance across 50 States, all World Marathon Majors, and 7 Continents.\
+          </p>\
+        </div>\
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto">\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">\
+            <div class="text-2xl font-bold text-white" id="kpi-total">0</div>\
+            <div class="text-xs text-slate-400 mt-0.5">Listed Races</div>\
+          </div>\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">\
+            <div class="text-2xl font-bold text-orange-400">26/50</div>\
+            <div class="text-xs text-slate-400 mt-0.5">States Done</div>\
+          </div>\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">\
+            <div class="text-2xl font-bold text-emerald-400">8/8</div>\
+            <div class="text-xs text-slate-400 mt-0.5">WMM Stars</div>\
+          </div>\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">\
+            <div class="text-2xl font-bold text-sky-400">4:28:46</div>\
+            <div class="text-xs text-slate-400 mt-0.5">Marathon PR</div>\
+          </div>\
+        </div>\
+      </div>\
+    </header>\
+\
+    <!-- Charts Row -->\
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">\
+      <div class="glass rounded-3xl p-6 lg:col-span-2">\
+        <div class="flex items-center justify-between mb-4">\
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">\
+            <i data-lucide="trending-up" class="w-5 h-5 text-orange-400"></i> Chip Time Progression (2002\'962026)\
+          </h2>\
+          <span class="text-xs text-slate-400">Lower is faster</span>\
+        </div>\
+        <div class="h-72"><canvas id="timeChart"></canvas></div>\
+      </div>\
+      <div class="glass rounded-3xl p-6 flex flex-col justify-between">\
+        <div>\
+          <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-4">\
+            <i data-lucide="trophy" class="w-5 h-5 text-emerald-400"></i> Major Quests\
+          </h2>\
+          <div class="space-y-4">\
+            <div>\
+              <div class="flex justify-between text-xs font-medium mb-1.5">\
+                <span class="text-slate-300">World Marathon Majors</span>\
+                <span class="text-emerald-400">8 / 8 (100%)</span>\
+              </div>\
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">\
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 100%"></div>\
+              </div>\
+            </div>\
+            <div>\
+              <div class="flex justify-between text-xs font-medium mb-1.5">\
+                <span class="text-slate-300">7 Continents Challenge</span>\
+                <span class="text-sky-400">5 / 7 (71%)</span>\
+              </div>\
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">\
+                <div class="h-full bg-gradient-to-r from-sky-500 to-blue-400 rounded-full" style="width: 71.4%"></div>\
+              </div>\
+            </div>\
+            <div>\
+              <div class="flex justify-between text-xs font-medium mb-1.5">\
+                <span class="text-slate-300">50 States Quest</span>\
+                <span class="text-orange-400">26 / 50 (52%)</span>\
+              </div>\
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">\
+                <div class="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full" style="width: 52%"></div>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+        <div class="mt-6 pt-5 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-center">\
+          <div class="bg-slate-900/70 rounded-xl p-3">\
+            <div class="text-xl font-bold text-white">11</div>\
+            <div class="text-[11px] text-slate-400">NYC Marathons</div>\
+          </div>\
+          <div class="bg-slate-900/70 rounded-xl p-3">\
+            <div class="text-xl font-bold text-white">5</div>\
+            <div class="text-[11px] text-slate-400">Continents Done</div>\
+          </div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- Volume Chart -->\
+    <section class="glass rounded-3xl p-6">\
+      <div class="flex items-center justify-between mb-4">\
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">\
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-sky-400"></i> Race Volume by Year\
+        </h2>\
+        <div class="flex items-center gap-4 text-xs text-slate-400">\
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Completed / Recent</span>\
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500/70 inline-block"></span> Planned</span>\
+        </div>\
+      </div>\
+      <div class="h-56"><canvas id="yearChart"></canvas></div>\
+    </section>\
+\
+    <!-- Milestones Section -->\
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">\
+      <div class="glass rounded-3xl p-6">\
+        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">\
+          <i data-lucide="star" class="w-4 h-4 text-emerald-400"></i> World Marathon Majors (8)\
+        </h3>\
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="wmm-grid"></div>\
+      </div>\
+      <div class="glass rounded-3xl p-6">\
+        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">\
+          <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i> 7 Continents Challenge\
+        </h3>\
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="cont-grid"></div>\
+      </div>\
+    </section>\
+\
+    <!-- Race Log -->\
+    <section class="glass rounded-3xl p-6">\
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">\
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">\
+          <i data-lucide="list" class="w-5 h-5 text-orange-400"></i> Complete Race Timeline\
+        </h2>\
+        <div class="flex flex-wrap items-center gap-2">\
+          <div class="relative">\
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>\
+            <input id="search-input" type="text" placeholder="Search race, city, state..." class="bg-slate-900 border border-slate-700 text-sm rounded-xl pl-9 pr-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 w-56" />\
+          </div>\
+          <select id="sort-select" class="bg-slate-900 border border-slate-700 text-sm rounded-xl px-3 py-1.5 text-white focus:outline-none focus:border-orange-500">\
+            <option value="date-desc">Newest First</option>\
+            <option value="date-asc">Oldest First</option>\
+            <option value="time-asc">Fastest Time</option>\
+          </select>\
+        </div>\
+      </div>\
+      <div class="flex flex-wrap gap-2 mb-5" id="filter-pills">\
+        <button data-filter="all" class="pill-active px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 transition">All</button>\
+        <button data-filter="completed" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Completed / Recent</button>\
+        <button data-filter="upcoming" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Upcoming</button>\
+        <button data-filter="state" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition">50 States</button>\
+        <button data-filter="wmm" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition">WMM Only</button>\
+        <button data-filter="nyc" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition">NYC Marathons</button>\
+        <button data-filter="special" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Ultras / Special</button>\
+      </div>\
+      <div class="overflow-x-auto">\
+        <table class="w-full text-left border-collapse text-sm">\
+          <thead>\
+            <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase tracking-wider">\
+              <th class="py-3 px-3">#</th>\
+              <th class="py-3 px-3">Date</th>\
+              <th class="py-3 px-3">Race</th>\
+              <th class="py-3 px-3">Location</th>\
+              <th class="py-3 px-3">Chip Time</th>\
+              <th class="py-3 px-3">Milestones</th>\
+            </tr>\
+          </thead>\
+          <tbody id="race-tbody" class="divide-y divide-slate-800/60"></tbody>\
+        </table>\
+      </div>\
+    </section>\
+  </div>\
+\
+  <!-- Detail Modal -->\
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">\
+    <div class="glass rounded-3xl max-w-md w-full p-6 relative border border-slate-700 shadow-2xl">\
+      <button id="modal-close" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>\
+      <div id="modal-content"></div>\
+    </div>\
+  </div>\
+\
+  <script>\
+    const races = [\
+      \{ id: 1, date: "2002-11-03", displayDate: "11/3/02", name: "New York City Marathon (1)", city: "New York", loc: "NY", time: "4:28:46", state: 1, wmm: 1, cont: 1, status: "completed" \},\
+      \{ id: 2, date: "2004-04-18", displayDate: "4/18/04", name: "Flora London Marathon", city: "London", loc: "UK", time: "4:51:05", state: null, wmm: 2, cont: 2, status: "completed" \},\
+      \{ id: 3, date: "2005-04-17", displayDate: "4/17/05", name: "Flora London Marathon", city: "London", loc: "UK", time: "5:06:18", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 4, date: "2007-10-13", displayDate: "10/13/07", name: "Hartford Marathon", city: "Hartford", loc: "CT", time: "4:34:03", state: 2, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 5, date: "2007-11-04", displayDate: "11/4/07", name: "New York City Marathon (2)", city: "New York", loc: "NY", time: "4:57:21", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 6, date: "2010-11-07", displayDate: "11/7/10", name: "New York City Marathon (3)", city: "New York", loc: "NY", time: "6:32:58", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 7, date: "2016-11-06", displayDate: "11/6/16", name: "New York City Marathon (4)", city: "New York", loc: "NY", time: "5:33:36", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 8, date: "2017-11-05", displayDate: "11/5/17", name: "New York City Marathon (5)", city: "New York", loc: "NY", time: "4:43:03", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 9, date: "2018-04-29", displayDate: "4/29/18", name: "Big Sur International Marathon", city: "Big Sur", loc: "CA", time: "5:32:49", state: 3, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 10, date: "2018-09-16", displayDate: "9/16/18", name: "BMW Berlin Marathon", city: "Berlin", loc: "DE", time: "4:56:21", state: null, wmm: 3, cont: null, status: "completed" \},\
+      \{ id: 11, date: "2018-10-07", displayDate: "10/07/18", name: "Bank of America Chicago Marathon", city: "Chicago", loc: "IL", time: "4:51:10", state: 4, wmm: 4, cont: null, status: "completed" \},\
+      \{ id: 12, date: "2018-11-04", displayDate: "11/4/18", name: "New York City Marathon (6)", city: "New York", loc: "NY", time: "5:01:33", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 13, date: "2019-03-03", displayDate: "3/3/19", name: "Tokyo Marathon", city: "Tokyo", loc: "JP", time: "5:28:53", state: null, wmm: 5, cont: 3, status: "completed" \},\
+      \{ id: 14, date: "2019-04-29", displayDate: "4/29/19", name: "Big Sur International Marathon", city: "Big Sur", loc: "CA", time: "4:57:30", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 15, date: "2019-05-26", displayDate: "5/26/19", name: "Vermont City Marathon", city: "Burlington", loc: "VT", time: "4:41:19", state: 5, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 16, date: "2019-06-22", displayDate: "6/22/19", name: "Grandma's Marathon", city: "Duluth", loc: "MN", time: "4:59:03", state: 6, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 17, date: "2019-09-21", displayDate: "9/21/19", name: "Bismarck Marathon", city: "Bismarck", loc: "ND", time: "5:07:30", state: 7, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 18, date: "2019-10-20", displayDate: "10/20/19", name: "Detroit International Marathon", city: "Detroit", loc: "MI", time: "4:55:15", state: 8, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 19, date: "2019-11-03", displayDate: "11/3/19", name: "New York City Marathon (7)", city: "New York", loc: "NY", time: "5:16:03", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 20, date: "2019-11-24", displayDate: "11/24/19", name: "Philadelphia Marathon", city: "Philadelphia", loc: "PA", time: "5:19:11", state: 9, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 21, date: "2019-12-07", displayDate: "12/7/19", name: "Rehoboth Seashore Marathon", city: "Rehoboth", loc: "DE", time: "4:58:23", state: 10, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 22, date: "2019-12-15", displayDate: "12/15/19", name: "Gulfcoast Marathon", city: "Biloxi", loc: "MS", time: "5:05:13", state: 11, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 23, date: "2020-01-12", displayDate: "1/12/20", name: "ServisFirst Bank Mobile Marathon", city: "Mobile", loc: "AL", time: "4:47:16", state: 12, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 24, date: "2020-03-01", displayDate: "3/1/20", name: "Little Rock Marathon", city: "Little Rock", loc: "AR", time: "5:33:29", state: 13, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 25, date: "2021-10-11", displayDate: "10/11/21", name: "Boston Marathon", city: "Boston", loc: "MA", time: "5:07:07", state: 14, wmm: 6, cont: null, status: "completed" \},\
+      \{ id: 26, date: "2021-11-07", displayDate: "11/7/21", name: "New York City Marathon (8)", city: "New York", loc: "NY", time: "5:04:55", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 27, date: "2021-11-21", displayDate: "11/21/21", name: "Williams Route 66 Marathon", city: "Tulsa", loc: "OK", time: "5:32:20", state: 15, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 29, date: "2022-01-16", displayDate: "1/16/22", name: "Rock 'n' Roll Arizona Marathon", city: "Phoenix", loc: "AZ", time: null, state: 16, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 30, date: "2022-02-06", displayDate: "2/6/22", name: "Tallahassee Marathon", city: "Tallahassee", loc: "FL", time: "5:12:48", state: 17, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 31, date: "2024-11-03", displayDate: "11/3/24", name: "New York City Marathon (9)", city: "New York", loc: "NY", time: "7:38:06", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 32, date: "2025-11-02", displayDate: "11/2/25", name: "New York City Marathon (10)", city: "New York", loc: "NY", time: "5:52:31", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 33, date: "2025-11-15", displayDate: "11/15/25", name: "Richmond Marathon", city: "Richmond", loc: "VA", time: "5:49:38", state: 18, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 34, date: "2025-12-06", displayDate: "12/6/25", name: "Memphis Marathon", city: "Memphis", loc: "TN", time: "5:59:44", state: 19, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 35, date: "2026-02-15", displayDate: "2/15/26", name: "Austin Marathon", city: "Austin", loc: "TX", time: "6:02:07", state: 20, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 36, date: "2026-03-01", displayDate: "3/1/26", name: "Publix Atlanta Marathon", city: "Atlanta", loc: "GA", time: "5:49:54", state: 21, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 37, date: "2026-04-11", displayDate: "4/11/26", name: "St. Louis Marathon", city: "St. Louis", loc: "MO", time: "5:43:52", state: 22, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 38, date: "2026-04-26", displayDate: "4/26/26", name: "Haspa Marathon Hamburg", city: "Hamburg", loc: "DE", time: "5:44:41", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 39, date: "2026-05-24", displayDate: "5/24/26", name: "Sanlam Cape Town Marathon", city: "Cape Town", loc: "RSA", time: "5:44:42", state: null, wmm: 7, cont: 4, status: "completed" \},\
+      \{ id: 40, date: "2026-06-28", displayDate: "6/28/26", name: "Missoula Marathon", city: "Missoula", loc: "MT", time: "5:25:05", state: 23, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 41, date: "2026-07-18", displayDate: "7/18/26", name: "Mesa Falls Marathon", city: "Ashton", loc: "ID", time: "5:41:41", state: 24, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 42, date: "2026-08-09", displayDate: "8/9/26", name: "Tunnel Vision Marathon", city: "North Bend", loc: "WA", time: "5:44:49", state: 25, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 43, date: "2026-08-30", displayDate: "8/30/26", name: "TCS Sydney Marathon", city: "Sydney", loc: "AUS", time: "5:34:36", state: null, wmm: 8, cont: 5, status: "completed" \},\
+      \{ id: 44, date: "2026-11-01", displayDate: "11/1/26", name: "New York City Marathon (11)", city: "New York", loc: "NY", time: "5:28:23", state: null, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 45, date: "2026-12-13", displayDate: "12/13/26", name: "Honolulu Marathon", city: "Honolulu", loc: "HI", time: "Pending", state: 26, wmm: null, cont: null, status: "completed" \},\
+      \{ id: 46, date: "2027-01-17", displayDate: "1/17/27", name: "The Louisiana Marathon", city: "Baton Rouge", loc: "LA", time: null, state: 27, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 47, date: "2027-02-13", displayDate: "2/13/27", name: "Run Oak Island", city: "Oak Island", loc: "NC", time: null, state: 28, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 48, date: "2027-03-08", displayDate: "3/8/27", name: "Antarctica Marathon", city: "Antarctica", loc: "ANT", time: null, state: null, wmm: null, cont: 6, status: "upcoming" \},\
+      \{ id: 49, date: "2027-04-11", displayDate: "4/11/27", name: "University of Charleston Marathon", city: "Charleston", loc: "WV", time: null, state: 29, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: "T1", date: "2027-05-08", displayDate: "5/8/27", name: "Comrades 60K Training Run", city: "New York", loc: "NY", time: null, state: null, wmm: null, cont: null, status: "upcoming", special: true \},\
+      \{ id: 50, date: "2027-06-13", displayDate: "6/13/27", name: "Comrades Marathon - Down Run", city: "Pietermaritzburg", loc: "RSA", time: null, state: null, wmm: null, cont: null, status: "upcoming", special: true \},\
+      \{ id: 51, date: "2027-08-01", displayDate: "8/1/27", name: "Valentine Marathon", city: "Valentine", loc: "NE", time: null, state: 30, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 52, date: "2027-08-22", displayDate: "8/22/27", name: "Humpy's Marathon 50K", city: "Anchorage", loc: "AK", time: null, state: 31, wmm: null, cont: null, status: "upcoming", special: true \},\
+      \{ id: "T2", date: "2027-09-09", displayDate: "9/9/27", name: "29029: Mt. Tremblant", city: "Mt. Tremblant", loc: "QC", time: null, state: null, wmm: null, cont: null, status: "upcoming", special: true \},\
+      \{ id: "T3", date: "2027-09-18", displayDate: "9/18/27", name: "Pike's Peak Ascent", city: "Colorado Springs", loc: "CO", time: null, state: null, wmm: null, cont: null, status: "upcoming", special: true \},\
+      \{ id: 53, date: "2027-09-25", displayDate: "9/25/27", name: "Jackson Hole Marathon", city: "Jackson Hole", loc: "WY", time: null, state: 32, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: "T4", date: "2027-09-26", displayDate: "9/26/27", name: "Boulderthon", city: "Boulder", loc: "CO", time: null, state: null, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 54, date: "2027-10-03", displayDate: "10/3/27", name: "Run Crazy Horse Marathon", city: "Hill City", loc: "SD", time: null, state: 33, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 55, date: "2027-10-10", displayDate: "10/10/27", name: "Amica Newport Marathon", city: "Newport", loc: "RI", time: null, state: 34, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 56, date: "2027-10-17", displayDate: "10/17/27", name: "Atlantic City Marathon", city: "Atlantic City", loc: "NJ", time: null, state: null, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 63, date: "2027-11-06", displayDate: "11/6/27", name: "Indianapolis Monumental Marathon", city: "Indianapolis", loc: "IN", time: null, state: 41, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 64, date: "2027-11-14", displayDate: "11/14/27", name: "Ocean City Running Festival", city: "Ocean City", loc: "MD", time: null, state: 42, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 65, date: "2027-11-21", displayDate: "11/21/27", name: "Gobbler Grind Marathon", city: "Overland Park", loc: "KS", time: null, state: 43, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: "T5", date: "2027-12-05", displayDate: "12/5/27", name: "Shanghai Marathon", city: "Shanghai", loc: "CN", time: null, state: null, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 67, date: "2028-01-09", displayDate: "1/9/28", name: "State 47 Marathon", city: "Las Cruces", loc: "NM", time: null, state: 45, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 68, date: "2028-03-11", displayDate: "3/11 or 3/18/28", name: "Des Moines St. Paddy's Marathon", city: "Des Moines", loc: "IA", time: null, state: 46, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 69, date: "2028-04-01", displayDate: "4/1/28", name: "The Cheap Marathon", city: "Derry/Windham", loc: "NH", time: null, state: 47, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: "T6", date: "2028-04-08", displayDate: "4/8 or 4/9/28", name: "Horse Capital Marathon", city: "Lexington", loc: "KY", time: null, state: 48, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 70, date: "2028-04-15", displayDate: "4/15/28", name: "Newport Rhode Races Marathon", city: "Newport", loc: "RI", time: null, state: 49, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 71, date: "2028-04-30", displayDate: "4/30/28", name: "Cincinnati Flying Pig Marathon", city: "Cincinnati", loc: "OH", time: null, state: 50, wmm: null, cont: null, status: "upcoming" \},\
+      \{ id: 72, date: "2028-06-11", displayDate: "6/11/28", name: "Comrades Marathon - Up Run", city: "Durban", loc: "RSA", time: null, state: null, wmm: null, cont: null, status: "upcoming", special: true \},\
+      \{ id: 73, date: "2028-11-25", displayDate: "11/25/28", name: "Shanghai Marathon", city: "Shanghai", loc: "CN", time: null, state: null, wmm: null, cont: null, status: "upcoming" \}\
+    ];\
+\
+    const timeToMins = t => \{\
+      if (!t || t === "Pending") return null;\
+      const [h, m, s] = t.split(":").map(Number);\
+      return h * 60 + m + s / 60;\
+    \};\
+\
+    const minsToStr = m => \{\
+      const h = Math.floor(m / 60);\
+      const min = Math.floor(m % 60);\
+      const sec = Math.round((m - Math.floor(m)) * 60);\
+      return `$\{h\}:$\{String(min).padStart(2, '0')\}:$\{String(sec).padStart(2, '0')\}`;\
+    \};\
+\
+    document.getElementById("kpi-total").textContent = races.length;\
+\
+    // WMM Grid\
+    const wmms = ["NYC", "London", "Berlin", "Chicago", "Tokyo", "Boston", "Cape Town", "Sydney"];\
+    document.getElementById("wmm-grid").innerHTML = wmms.map(w => `\
+      <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2.5 text-center">\
+        <div class="text-emerald-400 text-xs font-bold">
+\f1 \'a1\'b9
+\f0  $\{w\}</div>\
+        <div class="text-[10px] text-emerald-300/70 mt-0.5">Done</div>\
+      </div>`).join("");\
+\
+    // Continents Grid\
+    const conts = [\
+      \{ name: "N. America", done: true, label: "NYC '02" \},\
+      \{ name: "Europe", done: true, label: "London '04" \},\
+      \{ name: "Asia", done: true, label: "Tokyo '19" \},\
+      \{ name: "Africa", done: true, label: "Cape Town '26" \},\
+      \{ name: "Oceania", done: true, label: "Sydney '26" \},\
+      \{ name: "Antarctica", done: false, label: "Mar '27" \},\
+      \{ name: "S. America", done: false, label: "TBD" \}\
+    ];\
+    document.getElementById("cont-grid").innerHTML = conts.map(c => `\
+      <div class="$\{c.done ? 'bg-sky-500/10 border-sky-500/30 text-sky-300' : 'bg-slate-900/70 border-slate-800 text-slate-400'\} border rounded-xl p-2.5 text-center">\
+        <div class="text-xs font-bold">$\{c.name\}</div>\
+        <div class="text-[10px] opacity-80 mt-0.5">$\{c.label\}</div>\
+      </div>`).join("");\
+\
+    // Chip Time Chart\
+    const timed = races.filter(r => timeToMins(r.time) !== null);\
+    new Chart(document.getElementById("timeChart"), \{\
+      type: "line",\
+      data: \{\
+        labels: timed.map(r => r.displayDate),\
+        datasets: [\{\
+          label: "Chip Time",\
+          data: timed.map(r => timeToMins(r.time)),\
+          borderColor: "#f97316",\
+          backgroundColor: "rgba(249, 115, 22, 0.12)",\
+          borderWidth: 2.5,\
+          pointBackgroundColor: "#fb923c",\
+          pointRadius: 4,\
+          tension: 0.3,\
+          fill: true\
+        \}]\
+      \},\
+      options: \{\
+        responsive: true,\
+        maintainAspectRatio: false,\
+        plugins: \{\
+          legend: \{ display: false \},\
+          tooltip: \{\
+            callbacks: \{\
+              title: ctx => timed[ctx[0].dataIndex].name,\
+              label: ctx => `Time: $\{timed[ctx.dataIndex].time\} ($\{timed[ctx.dataIndex].displayDate\})`\
+            \}\
+          \}\
+        \},\
+        scales: \{\
+          x: \{ ticks: \{ color: "#94a3b8", maxTicksLimit: 10 \}, grid: \{ color: "rgba(148,163,184,0.08)" \} \},\
+          y: \{ ticks: \{ color: "#94a3b8", callback: v => minsToStr(v).slice(0, 4) \}, grid: \{ color: "rgba(148,163,184,0.08)" \} \}\
+        \}\
+      \}\
+    \});\
+\
+    // Volume by Year Chart\
+    const yearMap = \{\};\
+    races.forEach(r => \{\
+      const y = r.date.slice(0, 4);\
+      if (!yearMap[y]) yearMap[y] = \{ completed: 0, upcoming: 0 \};\
+      yearMap[y][r.status]++;\
+    \});\
+    const years = Object.keys(yearMap).sort();\
+    new Chart(document.getElementById("yearChart"), \{\
+      type: "bar",\
+      data: \{\
+        labels: years,\
+        datasets: [\
+          \{ label: "Completed / Recent", data: years.map(y => yearMap[y].completed), backgroundColor: "#10b981", borderRadius: 6 \},\
+          \{ label: "Planned", data: years.map(y => yearMap[y].upcoming), backgroundColor: "rgba(249, 115, 22, 0.75)", borderRadius: 6 \}\
+        ]\
+      \},\
+      options: \{\
+        responsive: true,\
+        maintainAspectRatio: false,\
+        plugins: \{ legend: \{ display: false \} \},\
+        scales: \{\
+          x: \{ stacked: true, ticks: \{ color: "#94a3b8" \}, grid: \{ display: false \} \},\
+          y: \{ stacked: true, ticks: \{ color: "#94a3b8", stepSize: 4 \}, grid: \{ color: "rgba(148,163,184,0.08)" \} \}\
+        \}\
+      \}\
+    \});\
+\
+    // Table Rendering & Filtering\
+    let activeFilter = "all";\
+    const tbody = document.getElementById("race-tbody");\
+    const searchInput = document.getElementById("search-input");\
+    const sortSelect = document.getElementById("sort-select");\
+\
+    function renderTable() \{\
+      const q = searchInput.value.toLowerCase().trim();\
+      let list = races.filter(r => \{\
+        if (activeFilter === "completed" && r.status !== "completed") return false;\
+        if (activeFilter === "upcoming" && r.status !== "upcoming") return false;\
+        if (activeFilter === "state" && !r.state) return false;\
+        if (activeFilter === "wmm" && !r.wmm) return false;\
+        if (activeFilter === "nyc" && !r.name.includes("New York City")) return false;\
+        if (activeFilter === "special" && !r.special) return false;\
+        if (q && !`$\{r.name\} $\{r.city\} $\{r.loc\} $\{r.displayDate\}`.toLowerCase().includes(q)) return false;\
+        return true;\
+      \});\
+\
+      const sort = sortSelect.value;\
+      if (sort === "date-desc") list.sort((a, b) => b.date.localeCompare(a.date));\
+      if (sort === "date-asc") list.sort((a, b) => a.date.localeCompare(b.date));\
+      if (sort === "time-asc") list.sort((a, b) => (timeToMins(a.time) ?? 9999) - (timeToMins(b.time) ?? 9999));\
+\
+      tbody.innerHTML = list.map(r => \{\
+        const badges = [];\
+        if (r.state) badges.push(`<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-orange-500/15 text-orange-300 border border-orange-500/20">State #$\{r.state\}</span>`);\
+        if (r.wmm) badges.push(`<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">WMM #$\{r.wmm\}</span>`);\
+        if (r.cont) badges.push(`<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/20">Cont #$\{r.cont\}</span>`);\
+        if (r.special) badges.push(`<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/20">Ultra/Special</span>`);\
+        const timeBadge = r.time === "Pending"\
+          ? `<span class="text-amber-400 text-xs font-medium">Recent (Pending)</span>`\
+          : r.time\
+            ? `<span class="font-mono text-white">$\{r.time\}</span>`\
+            : `<span class="text-slate-500 text-xs">$\{r.status === 'upcoming' ? 'Upcoming' : '\'97'\}</span>`;\
+\
+        return `<tr class="hover:bg-slate-800/40 cursor-pointer transition" data-id="$\{r.id\}">\
+          <td class="py-3 px-3 text-slate-500 text-xs">$\{r.id\}</td>\
+          <td class="py-3 px-3 text-slate-300 whitespace-nowrap">$\{r.displayDate\}</td>\
+          <td class="py-3 px-3 font-medium text-white">$\{r.name\}</td>\
+          <td class="py-3 px-3 text-slate-400 whitespace-nowrap">$\{r.city\}, $\{r.loc\}</td>\
+          <td class="py-3 px-3 whitespace-nowrap">$\{timeBadge\}</td>\
+          <td class="py-3 px-3"><div class="flex flex-wrap gap-1">$\{badges.join("")\}</div></td>\
+        </tr>`;\
+      \}).join("");\
+\
+      tbody.querySelectorAll("tr").forEach(tr => \{\
+        tr.addEventListener("click", () => openModal(tr.dataset.id));\
+      \});\
+    \}\
+\
+    function openModal(id) \{\
+      const r = races.find(x => String(x.id) === String(id));\
+      if (!r) return;\
+      document.getElementById("modal-content").innerHTML = `\
+        <span class="text-xs font-semibold uppercase tracking-wider $\{r.status === 'completed' ? 'text-emerald-400' : 'text-orange-400'\}">$\{r.status === 'completed' ? 'Completed / Recent' : 'Upcoming Race'\}</span>\
+        <h3 class="text-2xl font-bold text-white mt-1">$\{r.name\}</h3>\
+        <p class="text-slate-400 text-sm mt-1">$\{r.city\}, $\{r.loc\} \'95 $\{r.displayDate\}</p>\
+        <div class="mt-5 grid grid-cols-2 gap-3 text-center">\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">\
+            <div class="text-xs text-slate-400">Chip Time</div>\
+            <div class="text-lg font-bold text-white font-mono mt-0.5">$\{r.time || '\'97'\}</div>\
+          </div>\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">\
+            <div class="text-xs text-slate-400">50 States #</div>\
+            <div class="text-lg font-bold text-orange-400 mt-0.5">$\{r.state || '\'97'\}</div>\
+          </div>\
+        </div>\
+        <div class="mt-3 grid grid-cols-2 gap-3 text-center">\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">\
+            <div class="text-xs text-slate-400">WMM #</div>\
+            <div class="text-lg font-bold text-emerald-400 mt-0.5">$\{r.wmm || '\'97'\}</div>\
+          </div>\
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">\
+            <div class="text-xs text-slate-400">7 Continents #</div>\
+            <div class="text-lg font-bold text-sky-400 mt-0.5">$\{r.cont || '\'97'\}</div>\
+          </div>\
+        </div>`;\
+      const m = document.getElementById("modal");\
+      m.classList.remove("hidden");\
+      m.classList.add("flex");\
+    \}\
+\
+    document.getElementById("modal-close").addEventListener("click", () => \{\
+      document.getElementById("modal").classList.add("hidden");\
+      document.getElementById("modal").classList.remove("flex");\
+    \});\
+\
+    document.querySelectorAll("#filter-pills button").forEach(btn => \{\
+      btn.addEventListener("click", () => \{\
+        document.querySelectorAll("#filter-pills button").forEach(b => b.classList.remove("pill-active"));\
+        btn.classList.add("pill-active");\
+        activeFilter = btn.dataset.filter;\
+        renderTable();\
+      \});\
+    \});\
+\
+    searchInput.addEventListener("input", renderTable);\
+    sortSelect.addEventListener("change", renderTable);\
+    renderTable();\
+    lucide.createIcons();\
+  </script>\
+</body>\
+</html>\
+\
+}
